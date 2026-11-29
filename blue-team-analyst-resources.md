@@ -31,3 +31,12 @@ Repository guides cover [Windows artifacts](forensics/windows-artifacts.md) and 
 | [Wireshark Sample Captures](https://wiki.wireshark.org/SampleCaptures) · Practice data | Pick a documented protocol capture, such as DNS. Trace a request and its response to practice interpreting protocol fields before applying the same method to case evidence. |
 
 For hunts over Zeek logs, see the [network hunting guide](ndr/README.md). Sources checked 2026-11-28.
+
+## Cloud and Kubernetes security posture (클라우드·쿠버네티스 보안 설정 점검)
+
+| Resource | When to use it |
+| --- | --- |
+| [Prowler CLI for AWS](https://docs.prowler.com/user-guide/providers/aws/getting-started-aws#prowler-cli) · [Apache-2.0](https://github.com/prowler-cloud/prowler/blob/master/LICENSE) | Review AWS account settings against security checks (클라우드 설정 점검) and route findings to service owners. Scan coverage depends on what the AWS role can read. |
+| [Kubescape](https://kubescape.io/docs/scanning/) · [Apache-2.0](https://github.com/kubescape/kubescape/blob/master/LICENSE) | Check workload settings and elevated permissions (쿠버네티스 권한 점검) when establishing a cluster baseline. The CLI scans the active Kubernetes context by default, so confirm the context before comparing results. |
+
+See the [cloud access-key incident case](threat-intel/korea-incidents/cases/12-tving-access-key.md#lessons-for-soc-and-cert) for an example of investigating suspicious API activity. Sources checked 2026-11-29.
