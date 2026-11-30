@@ -45,6 +45,7 @@ Sources checked 2026-11-30.
 | --- | --- |
 | [Dissect](https://github.com/fox-it/dissect) · AGPL-3.0 | Extract a specific artifact from a disk image. Its [query tool](https://docs.dissect.tools/en/latest/tools/target-query.html) can emit structured records for filtering or comparison across hosts. |
 | [Hayabusa](https://yamato-security.github.io/hayabusa/commands/dfir-timeline/) · [AGPL-3.0](https://yamato-security.github.io/hayabusa/overview/licenses/) | Triage exported Windows event logs (이벤트 로그 초동 분석) by applying detection rules and reviewing matches in a timeline. Coverage depends on the exported channels and selected rules. Check for gaps when channels were combined into one export. Source checked 2026-11-30. |
+| [mac_apt](https://github.com/ydkhatri/mac_apt) · [MIT](https://github.com/ydkhatri/mac_apt/blob/master/LICENSE.txt) | Review Safari download records and file quarantine metadata (파일 격리 기록) from a supported macOS disk image after a suspicious download. Check that the image and relevant artifacts are supported. Unified logs are exported for separate processing. Source checked 2026-12-01. |
 | [Plaso](https://github.com/log2timeline/plaso) · Apache-2.0 | Build a timeline (타임라인) from timestamps scattered across logs, browser history, and filesystem artifacts. Check the [supported formats](https://plaso.readthedocs.io/en/latest/) when choosing evidence sources. |
 | [Timesketch](https://github.com/google/timesketch) · Apache-2.0 | Investigate a timeline with another analyst. [Import](https://timesketch.org/guides/user/upload-data/) a Plaso timeline or timestamped CSV or JSONL records, then search and annotate events around the alert. |
 | [NIST CFReDS](https://cfreds.nist.gov/) · Reference datasets | Choose a documented forensic image (포렌식 이미지) and compare your findings with its case notes. The [project description](https://www.nist.gov/programs-projects/computer-forensic-reference-data-sets) explains how the collections support training and tool testing. Check the selected dataset for its terms. |
@@ -69,3 +70,12 @@ For hunts over Zeek logs, see the [network hunting guide](ndr/README.md). Source
 | [Kubescape](https://kubescape.io/docs/scanning/) · [Apache-2.0](https://github.com/kubescape/kubescape/blob/master/LICENSE) | Check workload settings and elevated permissions (쿠버네티스 권한 점검) when establishing a cluster baseline. The CLI scans the active Kubernetes context by default, so confirm the context before comparing results. |
 
 See the [cloud access-key incident case](threat-intel/korea-incidents/cases/12-tving-access-key.md#lessons-for-soc-and-cert) for an example of investigating suspicious API activity. Sources checked 2026-11-29.
+
+## Cloud and identity log investigation (클라우드·인증 로그 조사)
+
+| Resource | When to use it |
+| --- | --- |
+| [AWS CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html) · Official documentation | After an IAM change alert, search management events (관리 이벤트) to identify who made the change and when. Event history covers 90 days for one account and Region at a time. For data events such as object access, check whether a trail was already collecting them. |
+| [Microsoft Entra sign-in activity details](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details) · Official documentation | During sign-in triage (로그인 초동 분석), inspect the authentication steps and individual Conditional Access results. Recent authentication details can be incomplete while logs are processed. Check the tenant's [retention window](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention) before drawing conclusions from missing events. |
+
+Sources checked 2026-12-01.
