@@ -1,4 +1,4 @@
-# Awesome Blue Team (블루팀 자료 목록)
+# Blue Team Analyst Resources (블루팀 분석 자료)
 
 Tools, field guides, and practice data for investigating security alerts. For LLM and agent security, see the [AI defense tools directory](ai-security/defensive-tools.md).
 
