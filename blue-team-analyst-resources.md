@@ -16,8 +16,28 @@ See the [alert triage standard](soc-operations/alert-triage-standard.md) for dec
 | Resource | When to use it |
 | --- | --- |
 | [OSSEM Data Dictionaries](https://github.com/OTRF/OSSEM-DD) · [MIT](https://github.com/OTRF/OSSEM-DD/blob/main/LICENSE) | Look up what a source event's fields mean (이벤트 필드 정의) before mapping them to a SIEM schema or reviewing a detection rule. The dictionaries cover selected sources, including Windows, AWS, and Zeek. Compare the documented fields with a sample from your own collector before relying on the mapping. |
+| [SigmaHQ rules](https://github.com/SigmaHQ/sigma) · DRL 1.1 | Start with a behavior you want to detect. Compare the rule's log source (로그 소스), selection criteria, and known false positives with events from your collector before adapting it. |
+| [Splunk Security Content](https://github.com/splunk/security_content) · Detection library | For an SPL detection, check its required data and field mappings (필드 매핑), then use the linked test data when available to validate the search in your environment. |
 
 See the [detection engineering lifecycle](soc-operations/detection-engineering-lifecycle.md) for testing rules against representative logs. Sources checked 2026-11-30.
+
+## Threat hunting (위협 헌팅)
+
+| Resource | When to use it |
+| --- | --- |
+| [MITRE Cyber Analytics Repository](https://car.mitre.org/) · Analytics reference | Turn an ATT&CK technique into a hunting hypothesis (헌팅 가설). Use the analytic's data requirements and pseudocode to decide which observations would support the hypothesis in your environment. |
+| [Microsoft Sentinel Hunting Queries](https://github.com/Azure/Azure-Sentinel/tree/master/Hunting%20Queries) · KQL collection | Choose a query for a data source your workspace collects. Check the required tables, then narrow the search by time, account, or host to investigate the scope of an alert. |
+
+Sources checked 2026-11-30.
+
+## Incident response coordination (침해사고 대응·협업)
+
+| Resource | When to use it |
+| --- | --- |
+| [DFIR-IRIS](https://github.com/dfir-iris/iris-web) · LGPL-3.0 | During a multi-analyst investigation, keep evidence references, indicators, and timeline events together in a shared case record (사건 기록) for the next responder. |
+| [Incident Response Methodologies](https://github.com/certsocietegenerale/IRM) · Response guides | Use the incident-specific action sheets (사고별 대응 절차) to review a team playbook before an exercise. Compare their collection and containment steps with the people and systems available to your team. |
+
+Sources checked 2026-11-30.
 
 ## Digital forensics and incident response (디지털 포렌식·침해사고 대응)
 
