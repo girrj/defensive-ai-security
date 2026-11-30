@@ -11,16 +11,25 @@ Tools, field guides, and practice data for investigating security alerts. For LL
 
 See the [alert triage standard](soc-operations/alert-triage-standard.md) for deciding which evidence to collect. Sources checked 2026-11-28.
 
+## Detection engineering (탐지 엔지니어링)
+
+| Resource | When to use it |
+| --- | --- |
+| [OSSEM Data Dictionaries](https://github.com/OTRF/OSSEM-DD) · [MIT](https://github.com/OTRF/OSSEM-DD/blob/main/LICENSE) | Look up what a source event's fields mean (이벤트 필드 정의) before mapping them to a SIEM schema or reviewing a detection rule. The dictionaries cover selected sources, including Windows, AWS, and Zeek. Compare the documented fields with a sample from your own collector before relying on the mapping. |
+
+See the [detection engineering lifecycle](soc-operations/detection-engineering-lifecycle.md) for testing rules against representative logs. Sources checked 2026-11-30.
+
 ## Digital forensics and incident response (디지털 포렌식·침해사고 대응)
 
 | Resource | When to use it |
 | --- | --- |
 | [Dissect](https://github.com/fox-it/dissect) · AGPL-3.0 | Extract a specific artifact from a disk image. Its [query tool](https://docs.dissect.tools/en/latest/tools/target-query.html) can emit structured records for filtering or comparison across hosts. |
+| [Hayabusa](https://yamato-security.github.io/hayabusa/commands/dfir-timeline/) · [AGPL-3.0](https://yamato-security.github.io/hayabusa/overview/licenses/) | Triage exported Windows event logs (이벤트 로그 초동 분석) by applying detection rules and reviewing matches in a timeline. Coverage depends on the exported channels and selected rules. Check for gaps when channels were combined into one export. Source checked 2026-11-30. |
 | [Plaso](https://github.com/log2timeline/plaso) · Apache-2.0 | Build a timeline (타임라인) from timestamps scattered across logs, browser history, and filesystem artifacts. Check the [supported formats](https://plaso.readthedocs.io/en/latest/) when choosing evidence sources. |
 | [Timesketch](https://github.com/google/timesketch) · Apache-2.0 | Investigate a timeline with another analyst. [Import](https://timesketch.org/guides/user/upload-data/) a Plaso timeline or timestamped CSV or JSONL records, then search and annotate events around the alert. |
 | [NIST CFReDS](https://cfreds.nist.gov/) · Reference datasets | Choose a documented forensic image (포렌식 이미지) and compare your findings with its case notes. The [project description](https://www.nist.gov/programs-projects/computer-forensic-reference-data-sets) explains how the collections support training and tool testing. Check the selected dataset for its terms. |
 
-Repository guides cover [Windows artifacts](forensics/windows-artifacts.md) and [evidence handling](forensics/evidence-handling.md). Sources checked 2026-11-28.
+Repository guides cover [Windows artifacts](forensics/windows-artifacts.md) and [evidence handling](forensics/evidence-handling.md). Other sources checked 2026-11-28.
 
 ## Network traffic analysis (네트워크 트래픽 분석)
 
