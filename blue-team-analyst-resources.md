@@ -30,6 +30,16 @@ See the [detection engineering lifecycle](soc-operations/detection-engineering-l
 
 Sources checked 2026-11-30.
 
+## Endpoint investigation (엔드포인트 조사)
+
+| Resource | When to use it |
+| --- | --- |
+| [osquery interactive shell](https://osquery.readthedocs.io/en/stable/introduction/using-osqueryi/) · [Apache-2.0 or GPL-2.0-only](https://github.com/osquery/osquery/blob/master/LICENSE) | Query the current state of a host (호스트 현재 상태) with SQL during triage. For example, match a listening port to its running process. Some tables return fewer results with limited privileges. Use retained endpoint logs to reconstruct earlier activity. |
+| [Windows Sysmon event reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · Official documentation | Use the process GUID to link a Windows process creation event with its network connection events (프로세스·네트워크 이벤트 상관분석). Network connection logging is disabled by default. Check the host's configuration and collected logs before interpreting a missing event. |
+
+See the [EDR operations guide](edr/README.md#2-triaging-an-edr-alert) for the wider alert investigation. Sources checked 2026-12-02.
+
+
 ## Incident response coordination (침해사고 대응·협업)
 
 | Resource | When to use it |
