@@ -21,6 +21,15 @@ See the [alert triage standard](soc-operations/alert-triage-standard.md) for dec
 
 See the [detection engineering lifecycle](soc-operations/detection-engineering-lifecycle.md) for testing rules against representative logs. Sources checked 2026-11-30.
 
+## Security event normalization (보안 이벤트 정규화)
+
+| Resource | When to use it |
+| --- | --- |
+| [Open Cybersecurity Schema Framework (OCSF)](https://schema.ocsf.io/) · [Apache-2.0](https://github.com/ocsf/ocsf-schema/blob/main/LICENSE) | Review an event mapping (이벤트 필드 매핑) when onboarding a new source. For sign-in records, use the Authentication class as a reference for the fields and values to compare across sources. Match the schema version used by your pipeline and verify the mapped fields against raw records. |
+| [Microsoft Sentinel ASIM parsers](https://learn.microsoft.com/en-us/azure/sentinel/normalization-about-parsers) · Official documentation | Use the unifying DNS parser to search normalized DNS events (DNS 로그 통합 조회) across sources in one Sentinel query. Confirm that the expected sources have [supported parsers](https://learn.microsoft.com/en-us/azure/sentinel/normalization-parsers-list) and are included in your workspace before drawing conclusions from an empty result. |
+
+See the [detection engineering lifecycle](soc-operations/detection-engineering-lifecycle.md) for validating mappings against representative events. Sources checked 2026-12-04.
+
 ## Threat hunting (위협 헌팅)
 
 | Resource | When to use it |
