@@ -39,6 +39,15 @@ See the [detection engineering lifecycle](soc-operations/detection-engineering-l
 
 Sources checked 2026-11-30.
 
+## Threat indicator triage (침해지표 검증)
+
+| Resource | When to use it |
+| --- | --- |
+| [MISP Warning Lists](https://www.misp-project.org/warninglists/) · [CC0-1.0 with list-specific exceptions](https://github.com/MISP/misp-warninglists#license) | During a feed-driven alert, check whether the reported IP address or domain is a public resolver or belongs to shared infrastructure (공유 인프라). Corroborate a match with local activity before suppressing an alert. In MISP, results depend on which lists are enabled. |
+| [FIRST CTI source evaluation guide](https://www.first.org/global/sigs/cti/curriculum/source-evaluation) · Training reference | When a feed reports a new indicator, rate the source's track record and the credibility of the specific claim separately (출처 신뢰도·정보 신빙성). Record when the evidence is too thin to assign either rating. Look for independent corroboration before marking the claim confirmed. |
+
+See the [public incident indicators](threat-intel/korea-incidents/iocs/) for examples of tracing indicators to the advisories that reported them. Sources checked 2026-12-05.
+
 ## Endpoint investigation (엔드포인트 조사)
 
 | Resource | When to use it |
