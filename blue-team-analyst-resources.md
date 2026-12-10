@@ -55,8 +55,9 @@ See the [public incident indicators](threat-intel/korea-incidents/iocs/) for exa
 | --- | --- |
 | [osquery interactive shell](https://osquery.readthedocs.io/en/stable/introduction/using-osqueryi/) · [Apache-2.0 or GPL-2.0-only](https://github.com/osquery/osquery/blob/master/LICENSE) | Query the current state of a host (호스트 현재 상태) with SQL during triage. For example, match a listening port to its running process. Some tables return fewer results with limited privileges. Use retained endpoint logs to reconstruct earlier activity. |
 | [Windows Sysmon event reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · Official documentation | Use the process GUID to link a Windows process creation event with its network connection events (프로세스·네트워크 이벤트 상관분석). Network connection logging is disabled by default. Check the host's configuration and collected logs before interpreting a missing event. |
+| [Red Hat Enterprise Linux 9 Audit log reference](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/epub/security_hardening/understanding-audit-log-files_auditing-the-system) · Official documentation | After an alert on a monitored file (파일 접근 감사), pair the host’s `SYSCALL` and `PATH` records by timestamp and serial number. Use them to identify the target file, the original login ID (`auid`) when recorded, and whether the operation succeeded. Check which audit rules were active at the time and whether rotated logs were retained. Source checked 2026-12-11. |
 
-See the [EDR operations guide](edr/README.md#2-triaging-an-edr-alert) for the wider alert investigation. Sources checked 2026-12-02.
+See the [EDR operations guide](edr/README.md#2-triaging-an-edr-alert) for the wider alert investigation and the [Linux artifacts guide](forensics/linux-artifacts.md) for other host evidence. Other sources checked 2026-12-02.
 
 
 ## Incident response coordination (침해사고 대응·협업)
