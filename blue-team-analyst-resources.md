@@ -105,8 +105,9 @@ For hunts over Zeek logs, see the [network hunting guide](ndr/README.md). Other 
 | --- | --- |
 | [AWS VPC Flow Logs record fields](https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html) · Official documentation | When investigating a blocked connection (연결 차단 조사), search by network interface, endpoints, and time, then check the `action` field. Confirm that rejected traffic was in scope and review `log-status` for `SKIPDATA`, which indicates that [records were skipped](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-limitations.html). |
 | [Google Cloud VPC Flow Logs](https://docs.cloud.google.com/vpc/docs/flow-logs) · Official documentation | After an unexpected outbound traffic alert (비정상 아웃바운드 트래픽), use the sampled flow records in Logs Explorer to scope observed peers and ports. Check the logging coverage and filters. Primary packet sampling can miss short-lived or low-volume connections even when secondary sampling keeps every generated record. |
+| [Azure Virtual Network Flow Logs](https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview) · Official documentation | During connection triage (연결 초동 분석), filter records by endpoints, ports, and direction. For a denied flow, check the recorded rule when available. Confirm that the affected workload supports flow logging and was in scope at the time. For older evidence, check whether retained [network security group flow logs](https://learn.microsoft.com/en-us/azure/network-watcher/nsg-flow-logs-migrate) cover the period. Azure retires that legacy log type on 2027-09-30. Source checked 2026-12-29. |
 
-Sources checked 2026-12-28.
+AWS and Google Cloud sources checked 2026-12-28.
 
 ## Cloud and Kubernetes security posture (클라우드·쿠버네티스 보안 설정 점검)
 
