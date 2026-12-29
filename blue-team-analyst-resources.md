@@ -8,8 +8,9 @@ Tools, field guides, and practice data for investigating security alerts. For LL
 | --- | --- |
 | [lnav](https://lnav.org/) · BSD-2-Clause | Review exported web or system logs in one terminal view when triaging an alert (경보 초동 분석). Filter around the alert time and inspect nearby events. Files that match no [log format](https://docs.lnav.org/en/latest/formats.html) open as plain text. |
 | [DuckDB](https://duckdb.org/docs/stable/data/json/loading_json) · MIT | Use SQL to group and correlate events (이벤트 상관분석) across local NDJSON and [Parquet](https://duckdb.org/docs/stable/data/parquet/overview) exports. Check inferred JSON column types before joining exports, especially for timestamps and host identifiers. |
+| [Windows Event Forwarding (WEF)](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/use-windows-event-forwarding-to-assist-in-intrusion-detection) · Official documentation | When a Windows event is missing from the collector, check the subscription filter and the endpoint's forwarding status (이벤트 전달 상태). If the endpoint was disconnected and its local log rolled over, the collector can miss those records without reporting a gap. Source checked 2026-12-30. |
 
-See the [alert triage standard](soc-operations/alert-triage-standard.md) for deciding which evidence to collect. Sources checked 2026-11-28.
+See the [alert triage standard](soc-operations/alert-triage-standard.md) for deciding which evidence to collect. Other sources checked 2026-11-28.
 
 ## Detection engineering (탐지 엔지니어링)
 
