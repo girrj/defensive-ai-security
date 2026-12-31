@@ -4,7 +4,7 @@ A blue-team toolkit for running a SOC or CERT. It covers detection engineering a
 
 **[Blue Team Analyst Resources (블루팀 분석 자료)](blue-team-analyst-resources.md)** — Browse tools, references, and practice data by investigation task.
 
-Maintained by a security operations practitioner with more than ten years in enterprise SOCs, CERT work, and managed security services.
+**[Defensive analyst skills (방어형 AI 에이전트 스킬)](skills/README.md)** — Evidence-first DFIR workflows for compatible AI agents, with synthetic regression cases.
 
 ---
 
@@ -22,6 +22,7 @@ Maintained by a security operations practitioner with more than ten years in ent
 | [**ir-manual/**](ir-manual/) | **Incident response manual**: roles, severity, the response process (NIST SP 800-61r3), communication, **Korean legal reporting (Network Act 24h, PIPA 72h)**, readiness |
 | [**playbooks/**](playbooks/) | Zero-day / emergency vulnerability response, web shell compromise, ransomware precursors, **LLM application / agent compromise**, AI coding agent incidents |
 | [**forensics/**](forensics/) | Windows, Linux, and memory artifact guides, evidence handling and chain of custody, **read-only live-response collection scripts** (Bash, PowerShell) |
+| [**skills/**](skills/) | Eight portable DFIR agent skills: evidence preservation, Windows, Linux, macOS, memory, network, timelines, and cloud/identity; synthetic regression cases |
 | [**soc-operations/**](soc-operations/) | Alert triage standard, detection engineering lifecycle, shift handover and incident report templates |
 | [**vuln-triage/**](vuln-triage/) | `cve_triage.py`: CVE prioritization from CISA KEV, EPSS, and exposure |
 | [**llm-guidelines/**](llm-guidelines/) | **Instructions for training and operating an LLM as a SOC assistant**: system prompt, agent operating rules, good and bad examples, fine-tuning data, an automated eval set |
@@ -60,7 +61,7 @@ Every push runs [CI](.github/workflows/validate.yml):
 | YARA tests on generated samples | Every YARA rule has a positive test and benign negatives: web shells, miners, prompt injection (including UTF-16 and invisible Unicode), and malicious pickles for every protocol version (built, never loaded) |
 | **Suricata pcap replay** | Each scenario raises exactly its expected SIDs, no more and no fewer, and benign sessions (including an authenticated LLM call) raise none |
 | **Live Apache + ModSecurity** | Synthetic requests exercise blocking and scoring rules on a local Apache instance; expected HTTP statuses and rule log entries are checked, and benign requests raise no BLUETEAM alerts |
-| Python unit tests | `cve_triage`, `ioc_extract`, `zeek_hunt`, the LLM eval harness, the public-check gate, and the format of the public IOC file; CI does not call an LLM or measure model quality |
+| Python unit tests | `cve_triage`, `ioc_extract`, `zeek_hunt`, the LLM eval harness, the DFIR skill catalog and synthetic rubrics, the public-check gate, and the format of the public IOC file; CI does not call an LLM or measure model quality |
 | shellcheck, PowerShell parser + PSScriptAnalyzer | Listed shell scripts and the PowerShell collector pass the configured error-level checks; collection behavior is not tested on live endpoints |
 | gitleaks (full history) | No findings from the configured secret scanner in the checked Git history |
 

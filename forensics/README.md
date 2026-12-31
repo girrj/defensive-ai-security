@@ -11,6 +11,10 @@ Practical guides for answering the incident-response questions: *what ran, when,
 | [collect/collect_linux.sh](collect/collect_linux.sh) | Read-only live-response collection for Linux |
 | [collect/collect_windows.ps1](collect/collect_windows.ps1) | Read-only live-response collection for Windows |
 
+## AI analyst skills (AI 분석 스킬)
+
+Use the [defensive analyst skills catalog](../skills/README.md) to select evidence preservation, OS, memory, network, timeline or cloud workflows. Skills are instructions, not automatic tool permissions.
+
 ## Ground rules
 
 1. **Preserve before you analyze.** Collect and hash first. Work on copies.

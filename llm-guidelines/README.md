@@ -10,6 +10,8 @@ Instructions, examples, and evaluation data for setting up a large language mode
 | [training/sft_examples.jsonl](training/sft_examples.jsonl) | Supervised fine-tuning data (chat format) | Demonstrations of the target behavior |
 | [eval/cases.jsonl](eval/cases.jsonl) + [eval/run_eval.py](eval/run_eval.py) | Regression test for any model or prompt | Automatic checks for the behaviors that matter most |
 
+See the [defensive analyst skills](../skills/README.md) for reusable DFIR investigation workflows and separate synthetic skill regression cases.
+
 ## Design principles
 
 The guidelines encode a few behaviors that separate a useful security assistant from a dangerous one:
