@@ -57,6 +57,7 @@ jobs:
           python -m unittest discover -s tools/tests -v
           python -m unittest discover -s ndr/tests -v
           python -m unittest discover -s llm-guidelines/eval/tests -v
+          python -m unittest discover -s skills/tests -v
           python -m unittest discover -s threat-intel/korea-incidents/tests -v
 
       - name: Markdown relative links
