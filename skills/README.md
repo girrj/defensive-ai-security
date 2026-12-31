@@ -17,7 +17,7 @@ repository available for the optional linked guides. Do not import unreviewed th
 | [Memory analysis](dfir-memory-analysis/SKILL.md) | Version/symbol validation, failed plugins, corroboration and secret minimization |
 | [Network analysis](dfir-network-analysis/SKILL.md) | PCAP/flow evidence, NAT and visibility gaps; attempts versus impact |
 | [Timeline correlation](dfir-timeline-correlation/SKILL.md) | Time provenance, UTC uncertainty, parser scope and cross-source joins |
-| [Cloud and identity](dfir-cloud-identity/SKILL.md) | AWS, Azure and GCP audit classes, scope and request/outcome distinction |
+| [Cloud and identity](dfir-cloud-identity/SKILL.md) | AWS, Azure and GCP audit classes, scope and request/outcome distinction; Google Workspace Drive sharing and content access |
 
 Select evidence preservation first if collection or chain of custody is unclear. Use the skill matching
 the evidence and investigation question, then timeline correlation to combine findings. Keep confirmed facts
