@@ -13,6 +13,15 @@ Most Linux incidents start at an internet-facing service: a web application, SSH
 | SSH configuration | `/etc/ssh/sshd_config`, `sshd_config.d/` | `PermitRootLogin`, `AuthorizedKeysFile` redirection |
 | Accounts | `/etc/passwd`, `/etc/shadow`, `/etc/group`, `/etc/sudoers`, `/etc/sudoers.d/` | UID 0 accounts other than root. New users with a shell. sudoers entries with `NOPASSWD` |
 
+For journal evidence, record the boots and time span covered by the acquired files. The
+[journal storage settings](https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html) explain
+where persistent and volatile journals are kept. Check the settings in effect during the investigation window
+and look for authorized forwarded or archived logs if a boot is missing. On a working copy,
+[`journalctl --verify`](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) checks
+internal consistency. An authenticity finding requires sealed journal data and the corresponding independently
+retained Forward Secure Sealing (FSS) verification key. Record the consistency, authenticity and coverage
+results for the acquired files. Sources checked 2027-01-02.
+
 ## Execution and commands
 
 | Artifact | Notes |
